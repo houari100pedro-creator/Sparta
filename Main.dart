@@ -1,9 +1,4 @@
 
-مرحباً،
-
-إليك الكود البرمجي الكامل لتطبيق سبارتا (Sparta App) بلغة Dart / Flutter كما هو محفوظ في مستند "Main.dart Replacement Code":
-
-==================================================
 import 'package:flutter/material.dart';
 
 void main() {
@@ -247,7 +242,7 @@ child: const Text('إنشاء الحساب'),
 }
 }
 
-// ==================== نماذج البيانات وإدارة الحالة ====================
+==================== نماذج البيانات وإدارة الحالة ====================
 
 class InventoryItem {
 final String id;
@@ -343,7 +338,6 @@ int get totalInventoryUnits => inventory.fold(0, (sum, i) => sum + i.quantity);
 int get activeTicketsCount =>
 tickets.where((t) => t.status != MaintenanceStatus.completed).length;
 
-// وظائف إدارة المخزون
 void addInventoryItem(String name, String category, int quantity, double price) {
 inventory.add(
 InventoryItem(
@@ -370,7 +364,7 @@ inventory.removeWhere((i) => i.id == itemId);
 notifyListeners();
 }
 
-// وظائف المبيعات (تخصم الكمية تلقائياً من المخزون)
+(تخصم الكمية تلقائياً من المخزون)
 String? recordSale(String itemId, int quantity) {
 final idx = inventory.indexWhere((i) => i.id == itemId);
 if (idx == -1) return 'الصنف غير موجود في المخزون';
@@ -405,7 +399,6 @@ inventory[invIdx].quantity += sale.quantity;
 notifyListeners();
 }
 
-// وظائف الصيانة
 void addTicket(String customer, String device, String issue, double cost) {
 tickets.insert(
 0,
@@ -443,7 +436,7 @@ notifyListeners();
 
 final AppStore appStore = AppStore();
 
-// ==================== لوحة التحكم الرئيسية بعد تسجيل الدخول ====================
+==================== لوحة التحكم الرئيسية بعد تسجيل الدخول ====================
 
 class HomeDashboardScreen extends StatelessWidget {
 final AppStore store;
@@ -642,7 +635,7 @@ Text(subtitle, style: const TextStyle(fontSize: 12, color: Colors.grey)),
 }
 }
 
-// ==================== شاشة المبيعات ====================
+==================== شاشة المبيعات ====================
 
 class SalesScreen extends StatelessWidget {
 final AppStore store;
@@ -779,7 +772,7 @@ onPressed: () => store.deleteSale(sale.id),
 }
 }
 
-// ==================== شاشة الصيانة ====================
+==================== شاشة الصيانة ====================
 
 class MaintenanceScreen extends StatelessWidget {
 final AppStore store;
@@ -923,7 +916,7 @@ onPressed: () => store.deleteTicket(ticket.id),
 }
 }
 
-// ==================== شاشة إدارة المخزون ====================
+==================== شاشة إدارة المخزون ====================
 
 class InventoryScreen extends StatelessWidget {
 final AppStore store;
@@ -1051,6 +1044,3 @@ onPressed: () => store.deleteInventoryItem(item.id),
 );
 }
 }
-==================================================
-
-مع تحياتي.
