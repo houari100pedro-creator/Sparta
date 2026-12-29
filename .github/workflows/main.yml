@@ -1,41 +1,38 @@
+name: Build Flutter APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 17 (Zulu)
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'zulu'
+          distribution: 'temurin'
           java-version: '17'
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          cache: true
 
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Ensure Android project files exist
-        run: |
-          if [ ! -f android/app/build.gradle ]; then
-            flutter create --platforms=android .
-          fi
-
       - name: Build APK
-        run: flutter build apk --release --target Main.dart
+        run: flutter build apk --release --target lib/main.dart
 
       - name: Upload APK
-        uses: actions/upload-article@v4
+        uses: actions/upload-artifact@v4
         with:
           name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
